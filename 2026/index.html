@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#6f1a1c">
+<meta name="description" content="A little something for you. Tap to see the tree.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fmazzoni.github.io/christmas/2026/">
+<meta property="og:title" content="Merry Christmas · Feliz Navidad">
+<meta property="og:description" content="A little something for you. Tap to see the tree.">
+<meta property="og:image" content="https://fmazzoni.github.io/christmas/2026/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt"
+  content="A snowy Christmas tree with a red bow, presents and a toy train.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/vollkorn-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+  // Runs when one of the page's own scripts is lost on the way.
+  function notLoaded() {
+    document.getElementById("progress").hidden = true;
+    document.getElementById("status").textContent =
+      "The page did not load fully. Reload it to see the message and the moving tree.";
+  }
+</script>
+<script type="module" src="page.js" onerror="notLoaded()"></script>
+<link rel="modulepreload" href="code.js">
+<link rel="modulepreload" href="public-keys.js">
+<link rel="modulepreload" href="emoji.js">
+<link rel="modulepreload" href="tree.js">
+<link rel="modulepreload" href="looks.js">
+<link rel="modulepreload" href="scene.js">
+<link rel="modulepreload" href="libraries.js">
+<noscript><style>#status, #progress { display: none; }</style></noscript>
+</head>
+<body>
+<h1 id="message" dir="auto"><span class="line big first">Merry Christmas</span></h1>
+<img id="still" class="still" src="still.webp" lang="en"
+  alt="A Christmas tree with red ornaments, presents and a toy train in the snow.">
+<div id="stage" lang="en"></div>
+<footer lang="en">
+  <div>
+    <p id="status" role="status">Lighting the tree…</p>
+    <progress id="progress" max="1" value="0" aria-label="Loading"></progress>
+    <button id="lights" type="button" hidden></button>
+  </div>
+  <button id="music" type="button" aria-label="Music" aria-pressed="false" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 18V5.5l11-2V16M9 9l11-2" />
+      <circle cx="6.5" cy="18" r="2.5" />
+      <circle cx="17.5" cy="16" r="2.5" />
+      <path class="off" d="M3 3l18 18" />
+    </svg>
+  </button>
+</footer>
+</body>
+</html>

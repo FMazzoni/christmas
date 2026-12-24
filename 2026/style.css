@@ -1,0 +1,125 @@
+/* A red wall in lamplight, with cream letters behind the tree. */
+@font-face {
+  font-family: Vollkorn;
+  src: url("fonts/vollkorn-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range:
+    U+0-2AF, U+300-36F, U+1E00-1EFF, U+2000-206F, U+20A0-20BF, U+2100-214F;
+}
+@font-face {
+  font-family: Vollkorn;
+  src: url("fonts/vollkorn-more.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+370-3FF, U+400-52F, U+1F00-1FFF;
+}
+
+:root { color-scheme: dark; --cream: #f3e2bd; --serif: Vollkorn, Georgia, "Noto Serif", serif; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body {
+  color: var(--cream); font: 500 17px/1.4 var(--serif); font-variant-numeric: lining-nums;
+  background-color: #5a1218;
+  background-image: radial-gradient(
+    95% 70% at 36% 30%, #a5342a 0, #862220 38%, #5a1218 74%, #3a0a12 100%
+  );
+}
+#message {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  font-size: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+/* Before the script runs. */
+#message > .first { top: 9svh; font-size: 11vw; }
+.line { position: absolute; left: 0; right: 0; line-height: 1; white-space: nowrap; }
+.small, .third { font-weight: 600; }
+.big { font-weight: 800; }
+.emoji {
+  font: 400 0.74em/0 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", var(--serif);
+  vertical-align: 0.02em;
+}
+/* Under the tree, the snow fades out before the words begin. */
+.bottom #stage { mask-image: linear-gradient(#000 var(--foot), transparent var(--words)); }
+#stage, .still { position: fixed; inset: 0; }
+#stage { opacity: 0; transition: opacity 1.4s ease; }
+#stage canvas { display: block; touch-action: none; cursor: grab; }
+#stage canvas:active { cursor: grabbing; }
+.still {
+  inset: auto auto 0 calc(50% + var(--middle, 0px));
+  height: 70svh;
+  max-width: none;
+  translate: -50%;
+  pointer-events: none;
+  mask-image: linear-gradient(#000 88%, transparent 99%);
+  transition: opacity 1.4s ease;
+}
+.live #stage { opacity: 1; }
+.live .still { opacity: 0; }
+footer {
+  position: fixed;
+  inset: auto 0 0;
+  max-width: var(--room, 100%);
+  margin: 0 auto;
+  translate: var(--middle, 0);
+  padding: 0 16px max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 10px;
+  text-align: center;
+  pointer-events: none;
+}
+footer div { display: grid; justify-items: center; gap: 10px; }
+footer p {
+  margin: 0;
+  font-size: 15px;
+  padding: 6px 18px 8px;
+  border-radius: 20px;
+  background: #4c0f16d9;
+  text-wrap: balance;
+}
+footer p:empty { display: none; }
+progress {
+  appearance: none;
+  width: min(220px, 60vw);
+  height: 3px;
+  border: 0;
+  border-radius: 2px;
+  background: #f3e2bd38;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar { background: #f3e2bd38; }
+progress::-webkit-progress-value { background: var(--cream); }
+progress::-moz-progress-bar { background: var(--cream); }
+button {
+  pointer-events: auto;
+  min-height: 46px;
+  padding: 9px 22px 11px;
+  border: 1px solid #f3e2bd66;
+  border-radius: 23px;
+  background: #4c0f16e0;
+  color: var(--cream);
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { background: #651820; }
+#music { flex: none; width: 46px; padding: 10px; }
+#music svg {
+  display: block;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* While the song plays, the button lights up and the note loses its stroke. */
+#music[aria-pressed="true"] { background: var(--cream); color: #4c0f16; }
+#music[aria-pressed="true"] .off { display: none; }
+button:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+[hidden] { display: none; }
+.bottom .still { mask-image: linear-gradient(#000 90%, transparent 96%); }
+@media (prefers-reduced-motion: reduce) { #stage, .still { transition: none; } }
