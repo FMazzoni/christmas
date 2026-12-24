@@ -1,4 +1,4 @@
-// The song. Nothing is fetched and nothing sounds before the first tap on the button.
+// The song. It starts with the first touch on the page. After that, only the button changes it.
 
 // To change the tune, replace music.m4a and set the length of its loop here, in seconds.
 const LOOP = 43.2;
@@ -52,8 +52,8 @@ function show() {
   button.setAttribute("aria-pressed", on);
 }
 
-button.addEventListener("click", async () => {
-  on = !on;
+async function turn(next) {
+  on = next;
   show();
   if (!on) return stop();
   try {
@@ -65,6 +65,26 @@ button.addEventListener("click", async () => {
     show();
     stop();
   }
+}
+
+const TOUCHES = ["touchend", "click"]; // All phones and computers allow sound from these.
+
+function firstTouch(event) {
+  if (button.contains(event.target)) return; // The button speaks for itself.
+  if (navigator.userActivation?.isActive === false) return; // No sound allowed yet.
+  stopWaiting();
+  turn(true);
+}
+
+function stopWaiting() {
+  for (const touch of TOUCHES) removeEventListener(touch, firstTouch, true);
+}
+
+for (const touch of TOUCHES) addEventListener(touch, firstTouch, true);
+
+button.addEventListener("click", () => {
+  stopWaiting();
+  turn(!on);
 });
 
 document.addEventListener("visibilitychange", () => {
