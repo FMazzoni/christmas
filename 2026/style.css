@@ -107,9 +107,12 @@ button {
   cursor: pointer;
 }
 button:hover { background: #651820; }
-#music { flex: none; width: 46px; padding: 10px; }
+#music { flex: none; display: flex; align-items: center; gap: 8px; min-width: 46px; padding: 10px; }
+#music[hidden] { display: none; }
+#hint { padding-right: 8px; }
+body:not(.live) #hint { display: none; } /* The loading line needs the room. */
 #music svg {
-  display: block;
+  width: 24px;
   fill: none;
   stroke: currentcolor;
   stroke-width: 2;

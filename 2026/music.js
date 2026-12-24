@@ -8,6 +8,7 @@ const LOUD = 0.5;
 const FADE = 0.25; // In seconds. After four times this, a fade is as good as done.
 
 const button = document.getElementById("music");
+const hint = document.getElementById("hint");
 let on = false;
 let audio, volume, song;
 
@@ -71,12 +72,16 @@ const TOUCHES = ["touchend", "click"]; // All phones and computers allow sound f
 
 function firstTouch(event) {
   if (button.contains(event.target)) return; // The button speaks for itself.
-  if (navigator.userActivation?.isActive === false) return; // No sound allowed yet.
+  if (navigator.userActivation?.isActive === false) {
+    hint.hidden = false; // An iPhone allows sound after a tap, but not after a swipe or a pinch.
+    return;
+  }
   stopWaiting();
   turn(true);
 }
 
 function stopWaiting() {
+  hint.hidden = true;
   for (const touch of TOUCHES) removeEventListener(touch, firstTouch, true);
 }
 
